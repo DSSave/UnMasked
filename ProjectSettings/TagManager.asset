@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -11,12 +11,12 @@ TagManager:
   - 
   - Water
   - UI
+  - Player
+  - Ground
+  - BG
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - UnmaskedWorld
+  - MaskedWorld
   - 
   - 
   - 
@@ -41,3 +41,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: UnmaskedWorld
+    uniqueID: 1411502571
+    locked: 0
+  - name: MaskedWorld
+    uniqueID: 3867138095
+    locked: 0
+  m_RenderingLayers:
+  - Default
