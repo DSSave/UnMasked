@@ -8,6 +8,9 @@ public class LensController : MonoBehaviour
     public float fatigueRate = 15f;
     public float rechargeRate = 10f;
 
+    [Header("Movement Feel")]
+    [Range(1f, 20f)] public float followSpeed = 8f;
+
     [Header("State")]
     public bool isLensActive = false;
     public float currentFatigue = 0f;
@@ -32,7 +35,7 @@ public class LensController : MonoBehaviour
 
         if (lensHole != null)
         {
-            lensHole.position = mousePos;
+            lensHole.position = Vector3.Lerp(lensHole.position, mousePos, followSpeed * Time.deltaTime);
         }
     }
 

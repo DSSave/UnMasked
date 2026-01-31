@@ -5,8 +5,9 @@ public class MaskPhysics : MonoBehaviour
     private Collider2D myCollider;
     private SpriteRenderer myRenderer;
 
-    [Header("Type")]
+    [Header("Settings")]
     public bool isHiddenObj = true;
+    public bool affectPhysics = true;
     void Start()
     {
         myCollider = GetComponent<Collider2D>();
@@ -17,13 +18,9 @@ public class MaskPhysics : MonoBehaviour
 
     void InitializeState()
     {
-        if (isHiddenObj)
+        if (myCollider && affectPhysics)
         {
-            if(myCollider) myCollider.enabled = false;
-        }
-        else
-        {
-            if(myCollider) myCollider.enabled = true;
+            myCollider.isTrigger = isHiddenObj;
         }
     }
 
@@ -31,20 +28,18 @@ public class MaskPhysics : MonoBehaviour
     {
         if(collision.name == "LensHole")
         {
-            if(isHiddenObj)
+            if (affectPhysics && myCollider)
             {
-                if(myCollider) myCollider.enabled = true;
-            }
-            else
-            {
-                if(myCollider) myCollider.enabled = false;
+                if (isHiddenObj) myCollider.isTrigger = false; // เผยของซ่อน -> แข็ง
+                else myCollider.isTrigger = true;              // ส่องกำแพง -> ทะลุ
             }
         }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if(collision.name == "LensHole")
+        Debug.Log("สิ่งที่มาชนคือ: " + collision.name);
+        if (collision.name == "LensHole")
         {
             InitializeState();
         }
