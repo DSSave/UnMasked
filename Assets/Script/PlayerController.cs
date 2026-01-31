@@ -11,6 +11,11 @@ public class PlayerController : MonoBehaviour
     public float groundCheckRadius = 0.2f;
     public LayerMask groundLayer;
 
+    [Header("Sprite Settings")]
+    public Sprite idleSprite;
+    public Sprite jumpSprite;
+    private SpriteRenderer myRenderer;
+
     private Rigidbody2D rb;
     private float horizontalInput;
     private bool isGrounded;
@@ -19,6 +24,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        myRenderer = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -30,6 +36,7 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
         Flip();
+        HandleSpriteAnimation();
     }
 
     void FixedUpdate()
@@ -54,6 +61,23 @@ public class PlayerController : MonoBehaviour
         {
             Gizmos.color = Color.red;
             Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+        }
+    }
+    void HandleSpriteAnimation()
+    {
+        if (myRenderer == null) return;
+
+        // เช็คว่ายืนอยู่บนพื้นไหม (isGrounded คือตัวแปรที่คุณใช้อยู่เดิม)
+        // ถ้าคุณใช้ชื่ออื่น เช่น isGround หรือ grounded ให้แก้ชื่อตรงนี้ให้ตรงกันนะครับ
+        if (isGrounded)
+        {
+            // ถ้าอยู่บนพื้น -> ใช้รูปยืน
+            myRenderer.sprite = idleSprite;
+        }
+        else
+        {
+            // ถ้าลอยอยู่กลางอากาศ -> ใช้รูปกระโดด
+            myRenderer.sprite = jumpSprite;
         }
     }
 }
