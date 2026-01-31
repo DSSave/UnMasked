@@ -16,10 +16,17 @@ public class GameEnding : MonoBehaviour
     private bool isEnding = false;
     private Camera mainCam;
 
+    [Header("Audio")]
+    public AudioClip endingClip;
+    [Range(0f, 10f)] public float endingVolume = 1f;
+    private AudioSource audioSource;
+
     void Start()
     {
         mainCam = Camera.main;
         if (endingUI) endingUI.SetActive(false);
+
+        audioSource = gameObject.AddComponent<AudioSource>();
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -48,6 +55,9 @@ public class GameEnding : MonoBehaviour
     IEnumerator PlayEndingSequence()
     {
         isEnding = true;
+
+        if (endingClip) audioSource.PlayOneShot(endingClip, endingVolume);
+
         Debug.Log("Starting Ending Sequence...");
 
         // 1. หยุดผู้เล่น
